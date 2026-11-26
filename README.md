@@ -8,6 +8,8 @@ l'état, tel qu'il a été livré.
 ```bash
 git clone https://github.com/ssime-git/techshop-api.git
 cd techshop-api
+curl -LsSf https://astral.sh/uv/install.sh | sh   # si uv n'est pas installé
+source ~/.local/bin/env
 uv sync
 cp .env.example .env   # puis collez la clé Groq fournie par le formateur
 ```

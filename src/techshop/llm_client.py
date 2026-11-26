@@ -41,6 +41,9 @@ def chat(system_prompt: str, user_message: str) -> str:
         },
         timeout=TIMEOUT,
     )
+    if response.status_code == 401:
+        # Clé absente du .env, mal copiée ou encore égale à l'exemple.
+        return "[Groq] Clé refusée. Vérifiez GROQ_API_KEY dans .env, puis relancez make chat."
     if response.status_code == 429:
         # Toute la salle partage la même clé : la limite de débit de Groq
         # peut être atteinte. On le dit au lieu de planter la boucle.
