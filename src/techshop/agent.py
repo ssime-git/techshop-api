@@ -1,9 +1,9 @@
 """L'agent SAV de TechShop.
 
 La boucle de conversation est fournie : elle lit le message du client
-dans le terminal, l'envoie a handle_message et affiche la reponse.
+dans le terminal, l'envoie à handle_message et affiche la réponse.
 
-A vous d'ecrire handle_message a l'acte 3, apres avoir ecrit le
+À vous d'écrire handle_message à l'acte 3, après avoir écrit le
 SYSTEM_PROMPT dans prompts.py.
 """
 
@@ -12,8 +12,8 @@ from techshop.llm_client import chat
 
 def handle_message(user_message: str) -> str:
     """Traite un message client et renvoie la reponse de l'agent."""
-    # TODO : envoyez le message au LLM et renvoyez sa reponse.
-    raise NotImplementedError("handle_message n'est pas encore ecrite.")
+    # TODO : envoyez le message au LLM et renvoyez sa réponse.
+    raise NotImplementedError("handle_message n'est pas encore écrite.")
 
 
 def main():

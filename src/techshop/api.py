@@ -1,9 +1,9 @@
 """L'API de scoring de TechShop.
 
 ETAT DE DEPART : l'endpoint /predict accepte un dict brut.
-FastAPI ne valide RIEN. Le code metier accede aux cles a l'aveugle.
+FastAPI ne valide RIEN. Le code métier accède aux clés à l'aveugle.
 
-Vous modifierez ce fichier a l'acte 2, apres avoir ecrit le schema
+Vous modifierez ce fichier à l'acte 2, après avoir écrit le schéma
 dans schemas.py.
 """
 

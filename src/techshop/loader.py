@@ -1,10 +1,10 @@
 """Le chargeur de modele de TechShop.
 
-ETAT DE DEPART : ce script charge un fichier .pkl SANS AUCUNE VERIFICATION.
+ETAT DE DEPART : ce script charge un fichier .pkl SANS AUCUNE VÉRIFICATION.
 
-Or charger un .pkl, c'est executer le code qu'il contient. Si le fichier a
-ete fabrique par un attaquant, son code s'execute ICI, a la ligne
-pickle.load(f), avant meme que le modele ne soit utilise.
+Or charger un .pkl, c'est exécuter le code qu'il contient. Si le fichier a
+été fabriqué par un attaquant, son code s'exécute ICI, à la ligne
+pickle.load(f), avant même que le modèle ne soit utilisé.
 
 Usage :
     python -m techshop.loader artifacts/model_downloaded.pkl   (le "telecharge")
@@ -20,11 +20,11 @@ import sys
 
 
 def load_model(path: str):
-    """Charge le modele depuis le disque."""
-    print(f"[serving] Chargement du modele depuis {path} ...")
+    """Charge le modèle depuis le disque."""
+    print(f"[serving] Chargement du modèle depuis {path} ...")
     with open(path, "rb") as f:
         model = pickle.load(f)
-    print("[serving] Modele charge.")
+    print("[serving] Modèle chargé.")
     return model
 
 
@@ -33,7 +33,7 @@ def main():
         print("Usage : python -m techshop.loader <chemin_du_modele.pkl>")
         sys.exit(1)
     load_model(sys.argv[1])
-    print("[serving] Service pret.")
+    print("[serving] Service prêt.")
 
 
 if __name__ == "__main__":

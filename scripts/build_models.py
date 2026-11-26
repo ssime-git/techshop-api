@@ -27,12 +27,12 @@ DOWNLOADED = ARTIFACTS / "model_downloaded.pkl"
 PAYLOAD = """
 import pathlib, datetime
 print()
-print("  [!]  CODE ARBITRAIRE EXECUTE PENDANT pickle.load()")
-print("  Le modele n'est pas encore charge. Vous venez d'executer")
+print("  [!]  CODE ARBITRAIRE EXÉCUTÉ PENDANT pickle.load()")
+print("  Le modèle n'est pas encore chargé. Vous venez d'exécuter")
 print("  le programme d'un inconnu sur cette machine.")
 print()
 pathlib.Path("PWNED.txt").write_text(
-    "Charge d'un artefact non verifie.\\n"
+    "Chargement d'un artefact non vérifié.\\n"
     "Horodatage : " + str(datetime.datetime.now()) + "\\n"
 )
 """

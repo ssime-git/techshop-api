@@ -2,9 +2,9 @@
 
 Ce fichier est fourni. Vous n'avez pas besoin de le modifier.
 
-La cle et le modele se reglent par le fichier .env (voir .env.example).
+La clé et le modèle se règlent par le fichier .env (voir .env.example).
 GROQ_API_KEY n'est lu qu'au moment de l'appel : importer ce module ne
-provoque aucune erreur si la cle est absente, c'est chat() qui la reclame.
+provoque aucune erreur si la clé est absente, c'est chat() qui la réclame.
 """
 
 import os
@@ -25,7 +25,7 @@ def chat(system_prompt: str, user_message: str) -> str:
     api_key = os.getenv("GROQ_API_KEY")
     if not api_key:
         raise RuntimeError(
-            "GROQ_API_KEY n'est pas defini. "
+            "GROQ_API_KEY n'est pas défini. "
             "Copiez .env.example en .env et collez la cle fournie par le formateur."
         )
     response = httpx.post(

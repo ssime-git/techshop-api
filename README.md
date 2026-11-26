@@ -37,6 +37,8 @@ src/techshop/
 scripts/
 ├── build_models.py fabrique les artefacts (fourni, déjà lancé)
 └── smoke_test.sh   À VOUS
+solutions/
+└── ...             les fichiers finaux, pour comparer quand vous hésitez
 artifacts/
 ├── model_trusted.pkl          le modèle du pipeline interne
 ├── model_trusted.pkl.sha256   son empreinte de confiance
@@ -62,3 +64,6 @@ artifacts/
 Quatre fichiers de `src/techshop/` sont vides à votre arrivée.
 C'est là que se joue le TP : vous les remplissez, vous testez après
 chaque ajout, et vous comparez au fichier final quand vous hésitez.
+
+Les versions finales sont dans `solutions/`. Elles sont là pour
+comparer, pas pour copier : le TP n'apprend rien au copier-coller.
