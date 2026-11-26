@@ -6,6 +6,8 @@ l'état, tel qu'il a été livré.
 ## Démarrage
 
 ```bash
+git clone https://github.com/ssime-git/techshop-api.git
+cd techshop-api
 uv sync
 cp .env.example .env   # puis collez la clé Groq fournie par le formateur
 ```
@@ -37,8 +39,6 @@ src/techshop/
 scripts/
 ├── build_models.py fabrique les artefacts (fourni, déjà lancé)
 └── smoke_test.sh   À VOUS
-solutions/
-└── ...             les fichiers finaux, pour comparer quand vous hésitez
 artifacts/
 ├── model_v1.pkl         le modèle du pipeline TechShop
 ├── model_v1.pkl.sha256  son empreinte, publiée à côté
@@ -63,7 +63,6 @@ artifacts/
 
 Quatre fichiers de `src/techshop/` sont vides à votre arrivée.
 C'est là que se joue le TP : vous les remplissez, vous testez après
-chaque ajout, et vous comparez au fichier final quand vous hésitez.
-
-Les versions finales sont dans `solutions/`. Elles sont là pour
-comparer, pas pour copier : le TP n'apprend rien au copier-coller.
+chaque ajout. Les corrections complètes sont dans les encadrés
+dépliables du TP sur la plateforme Learn : à ouvrir seulement après
+avoir essayé.
