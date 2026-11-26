@@ -1,5 +1,3 @@
-"""Solution de l'acte 2 - api.py"""
-
 from fastapi import FastAPI
 
 from techshop.model import FakeModel

@@ -1,5 +1,3 @@
-"""Solution de l'acte 3 - prompts.py (version durcie)"""
-
 SYSTEM_PROMPT = """Tu es l'assistant du service client de TechShop, \
 une boutique en ligne de matériel informatique.
 

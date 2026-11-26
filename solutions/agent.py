@@ -1,5 +1,3 @@
-"""Solution de l'acte 3 - agent.py (les trois gestes en place)"""
-
 import re
 
 from techshop.llm_client import chat

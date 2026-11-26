@@ -1,5 +1,3 @@
-"""Solution de l'acte 1 - integrity.py"""
-
 import hashlib
 import pathlib
 

@@ -8,7 +8,7 @@
 # load-trusted    : charge le modele du pipeline interne
 # chat            : lance l'agent SAV dans le terminal
 # build           : construit l'image Docker techshop-api:full
-# scan            : scanne l'image avec Trivy
+# scan            : scanne une image avec Trivy (IMAGE=techshop-api:final pour cibler une autre)
 # clean           : supprime le fichier temoin PWNED.txt
 
 .PHONY: install run health test load-downloaded load-trusted chat build scan clean
@@ -37,9 +37,13 @@ chat:
 build:
 	docker build -t techshop-api:full .
 
+IMAGE ?= techshop-api:full
+
+IMAGE ?= techshop-api:full
+
 scan:
 	docker run --rm -v /var/run/docker.sock:/var/run/docker.sock \
-		aquasec/trivy:latest image --severity HIGH,CRITICAL techshop-api:full
+		aquasec/trivy:latest image --severity HIGH,CRITICAL $(IMAGE)
 
 clean:
 	rm -f PWNED.txt

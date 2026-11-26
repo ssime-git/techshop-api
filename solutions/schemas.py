@@ -1,5 +1,3 @@
-"""Solution de l'acte 2 - schemas.py"""
-
 from pydantic import BaseModel, Field, field_validator
 
 
