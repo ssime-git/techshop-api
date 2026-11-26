@@ -2,7 +2,7 @@
 
 Il est factice, mais il se comporte comme un vrai : la température pilote
 réellement son calcul. C'est ce qui rendra les mauvaises entrées visibles
-à l'acte 2 : une température aberrante produit une réponse vide et un score
+au chapitre 3 : une température aberrante produit une réponse vide et un score
 de confiance négatif, sans aucune erreur.
 
 Ce fichier est fourni. Vous n'avez pas besoin de le modifier.

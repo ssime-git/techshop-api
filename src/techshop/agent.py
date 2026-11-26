@@ -3,7 +3,7 @@
 La boucle de conversation est fournie : elle lit le message du client
 dans le terminal, l'envoie à handle_message et affiche la réponse.
 
-À vous d'écrire handle_message à l'acte 3, après avoir écrit le
+À vous d'écrire handle_message au chapitre 4, après avoir écrit le
 SYSTEM_PROMPT dans prompts.py.
 """
 

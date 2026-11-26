@@ -7,12 +7,12 @@ Or charger un .pkl, c'est exécuter le code qu'il contient. Si le fichier a
 pickle.load(f), avant même que le modèle ne soit utilisé.
 
 Usage :
-    python -m techshop.loader artifacts/model_downloaded.pkl   (le "telecharge")
-    python -m techshop.loader artifacts/model_trusted.pkl      (le pipeline interne)
+    python -m techshop.loader artifacts/model_v2.pkl   (celui ajouté par Karim)
+    python -m techshop.loader artifacts/model_v1.pkl   (le pipeline interne)
 
 Ou via le Makefile :
-    make load-downloaded
-    make load-trusted
+    make load-v2
+    make load-v1
 """
 
 import pickle

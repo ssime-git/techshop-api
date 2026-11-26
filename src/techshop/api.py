@@ -3,7 +3,7 @@
 ETAT DE DEPART : l'endpoint /predict accepte un dict brut.
 FastAPI ne valide RIEN. Le code métier accède aux clés à l'aveugle.
 
-Vous modifierez ce fichier à l'acte 2, après avoir écrit le schéma
+Vous modifierez ce fichier au chapitre 3, après avoir écrit le schéma
 dans schemas.py.
 """
 

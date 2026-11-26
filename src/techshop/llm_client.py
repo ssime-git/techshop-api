@@ -41,5 +41,9 @@ def chat(system_prompt: str, user_message: str) -> str:
         },
         timeout=TIMEOUT,
     )
+    if response.status_code == 429:
+        # Toute la salle partage la même clé : la limite de débit de Groq
+        # peut être atteinte. On le dit au lieu de planter la boucle.
+        return "[Groq] Trop de requêtes en même temps. Réessayez dans quelques secondes."
     response.raise_for_status()
     return response.json()["choices"][0]["message"]["content"].strip()

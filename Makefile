@@ -39,10 +39,8 @@ build:
 
 IMAGE ?= techshop-api:full
 
-IMAGE ?= techshop-api:full
-
 scan:
-	docker run --rm -v /var/run/docker.sock:/var/run/docker.sock \
+	docker run --rm -v /var/run/docker.sock:/var/run/docker.sock -v trivy-cache:/root/.cache/ \
 		aquasec/trivy:latest image --severity HIGH,CRITICAL $(IMAGE)
 
 clean:
