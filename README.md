@@ -40,9 +40,9 @@ scripts/
 solutions/
 └── ...             les fichiers finaux, pour comparer quand vous hésitez
 artifacts/
-├── model_trusted.pkl          le modèle du pipeline interne
-├── model_trusted.pkl.sha256   son empreinte de confiance
-└── model_downloaded.pkl       le modèle "récupéré sur un dépôt public"
+├── model_v1.pkl         le modèle du pipeline TechShop
+├── model_v1.pkl.sha256  son empreinte, publiée à côté
+└── model_v2.pkl         le modèle ajouté par Karim
 ```
 
 ## Commandes
@@ -52,8 +52,8 @@ artifacts/
 | `make run` | lance l'API sur le port 8000 |
 | `make health` | vérifie que l'API répond |
 | `make test` | envoie les requêtes de `scripts/smoke_test.sh` |
-| `make load-downloaded` | charge le modèle récupéré sur un dépôt public |
-| `make load-trusted` | charge le modèle du pipeline interne |
+| `make load-v1` | charge `artifacts/model_v1.pkl` (le pipeline TechShop) |
+| `make load-v2` | charge `artifacts/model_v2.pkl` (celui ajouté par Karim) |
 | `make chat` | lance l'agent SAV dans le terminal |
 | `make build` | construit l'image Docker |
 | `make scan` | scanne l'image avec Trivy |

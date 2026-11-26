@@ -3,7 +3,7 @@ import sys
 
 from techshop.integrity import verify
 
-EXPECTED_HASH = "artifacts/model_trusted.pkl.sha256"
+EXPECTED_HASH = "artifacts/model_v1.pkl.sha256"
 
 
 def load_model(path: str):

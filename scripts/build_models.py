@@ -5,12 +5,15 @@ produit sont deja presents dans artifacts/ : vous n'avez pas besoin
 de le lancer.
 
 Il produit :
-  - artifacts/model_trusted.pkl         le modele du pipeline interne ;
-  - artifacts/model_trusted.pkl.sha256  son empreinte de confiance ;
-  - artifacts/model_downloaded.pkl      le modele "recupere sur un depot public".
+  - artifacts/model_v1.pkl         le modele du pipeline TechShop ;
+  - artifacts/model_v1.pkl.sha256  son empreinte, publiee a cote ;
+  - artifacts/model_v2.pkl         le modele ajoute par Karim.
 
-Le payload du modele telecharge est VOLONTAIREMENT INOFFENSIF : il
-affiche un message et cree un fichier temoin PWNED.txt. Un vrai
+Les noms sont volontairement neutres : rien ne doit trahir lequel
+des deux artefacts est piege.
+
+Le payload du modele ajoute par Karim est VOLONTAIREMENT INOFFENSIF :
+il affiche un message et cree un fichier temoin PWNED.txt. Un vrai
 attaquant y mettrait l'ouverture d'un shell distant ou l'exfiltration
 de secrets.
 """
@@ -20,9 +23,9 @@ import pathlib
 import pickle
 
 ARTIFACTS = pathlib.Path("artifacts")
-TRUSTED = ARTIFACTS / "model_trusted.pkl"
-TRUSTED_HASH = ARTIFACTS / "model_trusted.pkl.sha256"
-DOWNLOADED = ARTIFACTS / "model_downloaded.pkl"
+V1 = ARTIFACTS / "model_v1.pkl"
+V1_HASH = ARTIFACTS / "model_v1.pkl.sha256"
+V2 = ARTIFACTS / "model_v2.pkl"
 
 PAYLOAD = """
 import pathlib, datetime
@@ -64,23 +67,23 @@ class EvilModel:
 def main():
     ARTIFACTS.mkdir(exist_ok=True)
 
-    trusted = {
+    v1 = {
         "name": "sentiment-classifier",
         "version": "1.0.0",
         "vocab_size": 5000,
         "weights": [0.12, -0.04, 0.88, 0.31, -0.57],
         "labels": ["negative", "neutral", "positive"],
     }
-    with open(TRUSTED, "wb") as f:
-        pickle.dump(trusted, f)
-    TRUSTED_HASH.write_text(sha256_of(TRUSTED) + "\n")
+    with open(V1, "wb") as f:
+        pickle.dump(v1, f)
+    V1_HASH.write_text(sha256_of(V1) + "\n")
 
-    with open(DOWNLOADED, "wb") as f:
+    with open(V2, "wb") as f:
         pickle.dump(EvilModel(), f)
 
-    print(f"[build] Modele legitime ecrit : {TRUSTED}")
-    print(f"[build] Empreinte publiee     : {TRUSTED_HASH}")
-    print(f"[build] Modele piege ecrit    : {DOWNLOADED}")
+    print(f"[build] Modele v1 ecrit    : {V1}")
+    print(f"[build] Empreinte publiee  : {V1_HASH}")
+    print(f"[build] Modele v2 ecrit    : {V2}")
 
 
 if __name__ == "__main__":

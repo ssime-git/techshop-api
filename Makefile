@@ -4,14 +4,14 @@
 # run             : lance l'API sur http://localhost:8000
 # health          : verifie que l'API repond
 # test            : envoie les requetes de scripts/smoke_test.sh
-# load-downloaded : charge le modele recupere sur un depot public
-# load-trusted    : charge le modele du pipeline interne
+# load-v1        : charge artifacts/model_v1.pkl (le pipeline TechShop)
+# load-v2        : charge artifacts/model_v2.pkl (celui ajoute par Karim)
 # chat            : lance l'agent SAV dans le terminal
 # build           : construit l'image Docker techshop-api:full
 # scan            : scanne une image avec Trivy (IMAGE=techshop-api:final pour cibler une autre)
 # clean           : supprime le fichier temoin PWNED.txt
 
-.PHONY: install run health test load-downloaded load-trusted chat build scan clean
+.PHONY: install run health test load-v1 load-v2 chat build scan clean
 
 install:
 	uv sync
@@ -25,11 +25,11 @@ health:
 test:
 	bash scripts/smoke_test.sh
 
-load-downloaded:
-	uv run python -m techshop.loader artifacts/model_downloaded.pkl
+load-v1:
+	uv run python -m techshop.loader artifacts/model_v1.pkl
 
-load-trusted:
-	uv run python -m techshop.loader artifacts/model_trusted.pkl
+load-v2:
+	uv run python -m techshop.loader artifacts/model_v2.pkl
 
 chat:
 	uv run python -m techshop.agent
